@@ -73,11 +73,11 @@ After each one: `npm run build`, then `npm test`. The tests say what is missing.
 - **Saved games.** A game is saved as it is in the browser. Renaming one of its fields breaks the games in progress.
 - **Chance.** The rules never call `Math.random()` while playing: they use the generator of the floor, so that a game can be replayed from its seed.
 - **No 3D?** The plan is also drawn flat, and the game can be played without the camera.
-- **Online version.** Ready but not open yet: `index.html` leads to the game, `manifest.webmanifest`, `icons/` and `sw.js` let a phone install it.
+- **Online version.** `index.html` leads to the game, `manifest.webmanifest`, `icons/` and `sw.js` let a phone install it. A new version shows the second time the game is opened.
 - **Formatting.** The code follows [Prettier](https://prettier.io), with the settings of `.prettierrc.json`: `npx prettier --write src tools test build.mjs`.
 
 ## Publish a new version
 
 1. Build and test, then raise the version in `package.json`.
-2. Commit and push to `main`.
+2. Commit and push to `main`: the online version follows within a few minutes.
 3. Create a release on GitHub and attach `EoGIS-Zone51.html`, so that the download link of the README gives the new file.

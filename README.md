@@ -6,10 +6,14 @@ A turn-based squad game in a single HTML file. The base no longer answers. Lead 
 
 ## Play
 
+**[Play it online](https://justeau.github.io/eogis-zone51/)**, or keep it on your computer or phone:
+
 1. **[Download EoGIS-Zone51.html](https://github.com/justeau/eogis-zone51/releases/latest/download/EoGIS-Zone51.html)** (about 16 MB, latest version).
 2. Open it in Chrome, on a computer or an Android phone.
 
-There is nothing you have to install, no account, no advertising and no tracking. The file works offline, and your game is saved in your browser. In English and French: the language is the first choice in Settings.
+**On a phone:** open the online version in Chrome, then choose *Add to Home screen* and *Install* in the menu. It then opens like an app, without the browser bar, and updates itself. It also works offline.
+
+There is nothing you have to install, no account, no advertising and no tracking. The downloaded file works offline, and your game is saved in your browser. In English and French: the language is the first choice in Settings.
 
 ## What is in it
 
