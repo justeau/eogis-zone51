@@ -1,0 +1,35 @@
+{
+  "id": "/eogis-zone51/",
+  "name": "EoGIS Zone 51",
+  "short_name": "Zone 51",
+  "description": "A turn-based squad game: lead six soldiers down the twenty floors of an underground base.",
+  "lang": "en",
+  "start_url": "EoGIS-Zone51.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b0d",
+  "theme_color": "#070b0d",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

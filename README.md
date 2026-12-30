@@ -1,29 +1,45 @@
-# Zone 51
+# EoGIS Zone 51
 
-A turn-based squad game going down an underground base. Twenty floors, three endings; `2-la-descente.md` (in French) is the outline, and it gives the story away. Everything is in one page, `zone51.html`: open it with a double click, no server and no network needed. Players: read [JOUER.md](JOUER.md) (in French), nothing else, to keep the surprise.
+A turn-based squad game in a single HTML file. The base no longer answers. Lead your squad down its twenty floors, one at a time, and find out what happened.
 
-## How it is made
+![Title page of EoGIS Zone 51](docs/home.jpg)
 
-| Folder | What is inside |
-|---|---|
-| `src/battle.js`, `enemies.js`, `floor.js`, `pieces.js`, `squad.js`, `bestiary.js`, `drawing.js` | the rules, with no drawing at all |
-| `src/campaign.js` | the whole descent: who is alive, who joins, tries, endings |
-| `src/world.js`, `shaders.js` | the floor in 3D: one scene, seen from above and through the helmet camera |
-| `src/view.js` | tokens, squares and touches on the plan |
-| `src/blueprint.js` | the official plan shown before going in, lies included |
-| `src/feed.js` | what is written over the camera, and the gear in hand |
-| `src/menu.js`, `cards.js`, `settings.js`, `text.js`, `story.js` | pages, options, French and English |
-| `src/goal.js` | what to do now and where: top bar, yellow frame, reminder page |
-| `src/sound.js` | sounds: recordings for the weapons (`art/sons`, public domain, made by `outils/preparer-sons.mjs`), the rest computed by the browser |
-| `src/main.js` | puts all of it together |
-| `plans/` | the floors, drawn with letters; `outils/verifier-plans.mjs` checks them |
-| `outils/` | painting, preparing the pictures, 3D characters, balance |
-| `art/` | what goes in the page |
+## Play
 
-`npm install`, then `npm run build` and `npm test`.
+1. **[Download EoGIS-Zone51.html](https://github.com/justeau/eogis-zone51/releases/latest/download/EoGIS-Zone51.html)** (about 16 MB, latest version).
+2. Open it in Chrome, on a computer or an Android phone.
 
-## Pictures and characters
+There is nothing you have to install, no account, no advertising and no tracking. The file works offline, and your game is saved in your browser. In English and French: the language is the first choice in Settings.
 
-Painted and modelled by an AI running on a desktop computer (`outils/peindre*.mjs`, `outils/personnages.sh`). A copy is the same character in a mirror, so its badge changes sides.
+## What is in it
 
-Libraries: three.js (MIT). Font: Roboto Condensed (Apache 2.0).
+- **Twenty floors, each with its own idea:** kennels, flooded dormitories, a greenhouse that grows, a plan that lies.
+- **Two views at once:** the plan from above, and the helmet camera, which shows exactly what the soldier in hand can see.
+- **Time is the only currency:** four seconds per soldier and per turn, for walking, shooting, opening a door or standing watch.
+- **Losses are for good:** survivors met on the way, each with a talent, make up for them. Three endings.
+- **Clear odds:** the chances are shown before every shot and every blow.
+- **Your pace:** easy or normal, any floor can be tried on its own, and the goal can be read again at any time.
+
+![The helmet camera, with the chances of hitting](docs/camera.jpg)
+
+![A floor seen from above](docs/plan.jpg)
+
+## Change it
+
+With Node.js installed:
+
+```bash
+npm ci            # three.js and esbuild, once
+npm run build     # makes the single file from src/, plans/ and art/
+npm test          # checks the rules, the floors, both languages and the page
+```
+
+**[The guide](docs/GUIDE.md)** explains how the game is made and how to change it: strength of an enemy, texts, floors, pictures. The guide does not give the story away, but `src/story.js` and `plans/` do.
+
+## Licences
+
+The code is under the [MIT licence](LICENSE). The weapon sounds are in the public domain, the font is under the Apache licence, version 2.0. The pictures and the characters were made with AI on a desktop computer. See [CREDITS.md](CREDITS.md) for authors, sources and terms.
+
+## See also
+
+[EoGIS Conquest](https://github.com/justeau/eogis-conquest), a fantasy strategy game, [EoGIS Monitor](https://github.com/justeau/eogis-monitor), a world monitor, and [EoGIS France](https://github.com/justeau/eogis-monitor-france), France and its communes. All are single HTML files too.

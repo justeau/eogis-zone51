@@ -1,5 +1,5 @@
 """Draws the riot shield as its bearer sees it: hollow towards him, with an open slot. The steel comes from a painting.
-blender -b --factory-startup -P outils/bouclier.py -- dessins/3d/tole-1.png out.png
+blender -b --factory-startup -P tools/shield.py -- dessins/3d/tole-1.png out.png
 """
 import math
 import sys

@@ -1,10 +1,23 @@
 {
   "name": "eogis-zone51",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "A turn-based squad game in a single HTML file: twenty floors down an underground base",
+  "license": "MIT",
   "private": true,
   "type": "module",
-  "description": "A turn-based squad game going down an underground base, twenty floors",
-  "scripts": { "build": "node build.mjs", "test": "node --test" },
-  "dependencies": { "three": "0.179.1" },
-  "devDependencies": { "esbuild": "0.21.5" }
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "plans": "node tools/check-plans.mjs",
+    "balance": "node tools/balance.mjs"
+  },
+  "dependencies": {
+    "three": "0.179.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.21.5"
+  }
 }

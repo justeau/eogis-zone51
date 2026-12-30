@@ -3,7 +3,7 @@ export const TORCHES = 7; // six people and somebody found on the way
 export const LAMPS = 10;
 export const FIRES = 3;
 
-export const vertex = /* glsl */`
+export const vertex = /* glsl */ `
 #if defined(FIGURE)
   uniform float uWalk, uLean, uHit, uTime, uSeed;
   uniform vec4 uArms; // right arm, left arm, elbows, one foot ahead of the other
@@ -66,7 +66,7 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * world;
 }`;
 
-export const fragment = /* glsl */`
+export const fragment = /* glsl */ `
 precision highp float;
 #ifdef FIGURE
   #define FLOOD 0.12
@@ -169,10 +169,10 @@ void main() {
   #endif
 }`;
 
-export const fireVertex = /* glsl */`
+export const fireVertex = /* glsl */ `
 varying vec2 vUv; varying vec3 vWorld;
 void main() { vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
-export const fireFragment = /* glsl */`
+export const fireFragment = /* glsl */ `
 precision highp float;
 uniform float uTime; varying vec2 vUv; varying vec3 vWorld;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }

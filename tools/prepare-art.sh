@@ -91,7 +91,7 @@ gear() {
 cut_out() { convert "$1" -alpha set -channel A -fx "g-max(r,b)>0.13?0:(g-max(r,b)>0.05?1-(g-max(r,b)-0.05)/0.08:1)" +channel -channel G -fx "min(g,max(r,b)*1.04)" +channel "$2"; }
 if [ -f "$D/m_bras-2.png" ]; then
   convert "$D/m_bouclier-0.png" -crop 190x360+170+300 +repage -modulate 100,25 -resize 768x1455! "$T/steel.png"
-  ../ia-3d/programme/blender/blender -b --factory-startup -P outils/bouclier.py -- "$T/steel.png" "$T/plate.png" > /dev/null 2>&1
+  ../ia-3d/programme/blender/blender -b --factory-startup -P tools/shield.py -- "$T/steel.png" "$T/plate.png" > /dev/null 2>&1
   cut_out "$D/m_bras-2.png" "$T/arm0.png"; cut_out "$D/m_bouclier-2.png" "$T/baton0.png"
   convert "$T/arm0.png" -virtual-pixel transparent -background none -set option:distort:viewport 1024x768+0+0 -distort SRT '384,344 0.5 -5.8 175,563' +repage "$T/arm.png"
   convert -size 1024x768 xc:none \( "$T/baton0.png" -crop 384x768+640+0 +repage \) -geometry +640+0 -composite "$T/baton.png"

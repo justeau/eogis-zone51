@@ -16,7 +16,9 @@ export const ROLES = {
   petrov: { gun: false, melee: 1, digs: true },
   releve1: { gun: true, melee: 0 },
   releve2: { gun: true, melee: 0 },
-  ...Object.fromEntries(Array.from({ length: 18 }, (_, i) => i + 3).map((n) => [`releve${n}`, { gun: true, melee: 0 }])),
+  ...Object.fromEntries(
+    Array.from({ length: 18 }, (_, i) => i + 3).map(n => [`releve${n}`, { gun: true, melee: 0 }]),
+  ),
   vidal: { gun: true, melee: 0 },
 };
 export const SQUAD = [
@@ -34,13 +36,32 @@ export const SQUAD = [
   { role: 'petrov', name: 'Petrov' },
   { role: 'releve1', name: 'Okoro' },
   { role: 'releve2', name: 'Mbeki' },
-  ...['Traoré', 'Lund', 'Sato', 'Reyes', 'Adler', 'Bakker', 'Nunes', 'Costa', 'Ivers', 'Moreau', 'Haas', 'Osei', 'Lindh', 'Vargas', 'Duval', 'Farah', 'Kovac', 'Marsh'].map((name, i) => ({ role: `releve${i + 3}`, name })),
+  ...[
+    'Traoré',
+    'Lund',
+    'Sato',
+    'Reyes',
+    'Adler',
+    'Bakker',
+    'Nunes',
+    'Costa',
+    'Ivers',
+    'Moreau',
+    'Haas',
+    'Osei',
+    'Lindh',
+    'Vargas',
+    'Duval',
+    'Farah',
+    'Kovac',
+    'Marsh',
+  ].map((name, i) => ({ role: `releve${i + 3}`, name })),
   { role: 'vidal', name: 'Vidal' },
 ];
-export const FIRST = SQUAD.slice(0, 5).map((m) => m.role);
-export const nameOf = (role) => SQUAD.find((m) => m.role === role)?.name ?? role;
+export const FIRST = SQUAD.slice(0, 5).map(m => m.role);
+export const nameOf = role => SQUAD.find(m => m.role === role)?.name ?? role;
 /** The relief soldiers and Vidal share one figure. */
-export const modelOf = (role) => (role.startsWith('releve') || role === 'vidal' ? 'releve' : role);
+export const modelOf = role => (role.startsWith('releve') || role === 'vidal' ? 'releve' : role);
 // In the code "points" are what the player reads as "secondes".
 export const POINTS = 4;
 export const WOUNDED_POINTS = 3;

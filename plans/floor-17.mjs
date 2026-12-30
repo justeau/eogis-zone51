@@ -1,5 +1,5 @@
 // Floor 17, the reception again: floor 1 in a mirror. The lift is a trap; the real way down hides behind the lockers.
-import first from './etage-01.mjs';
+import first from './floor-01.mjs';
 import { cellsOf } from '../src/pieces.js';
 const added = [['couloir', 1, 18, 0, null, [[1, 18]]], ['salle', 0, 19, 0, 'Escalier', [0, 1, 2].flatMap((x) => [19, 20, 21].map((y) => [x, y]))]];
 const pieces = [...first.pieces, ...added];

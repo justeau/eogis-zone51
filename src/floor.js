@@ -2,7 +2,12 @@
 import { cellsOf } from './pieces.js';
 
 /** The four directions a soldier can face: north, east, south, west. */
-export const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+export const DIRS = [
+  [0, -1],
+  [1, 0],
+  [0, 1],
+  [-1, 0],
+];
 export const key = (x, y) => y * 100 + x;
 export const distance = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
@@ -11,14 +16,20 @@ export class Floor {
     this.plan = plan;
     this.pieceOf = new Map();
     plan.pieces.forEach((piece, i) => cellsOf(piece).forEach(([x, y]) => this.pieceOf.set(key(x, y), i)));
-    this.cells = [...this.pieceOf.keys()].map((k) => ({ x: k % 100, y: Math.floor(k / 100) }));
-    this.width = Math.max(...this.cells.map((c) => c.x)) + 1;
-    this.height = Math.max(...this.cells.map((c) => c.y)) + 1;
+    this.cells = [...this.pieceOf.keys()].map(k => ({ x: k % 100, y: Math.floor(k / 100) }));
+    this.width = Math.max(...this.cells.map(c => c.x)) + 1;
+    this.height = Math.max(...this.cells.map(c => c.y)) + 1;
   }
 
-  has(x, y) { return this.pieceOf.has(key(x, y)); }
-  piece(x, y) { return this.pieceOf.get(key(x, y)); }
-  model(x, y) { return this.plan.pieces[this.piece(x, y)]?.[0]; }
+  has(x, y) {
+    return this.pieceOf.has(key(x, y));
+  }
+  piece(x, y) {
+    return this.pieceOf.get(key(x, y));
+  }
+  model(x, y) {
+    return this.plan.pieces[this.piece(x, y)]?.[0];
+  }
 }
 
 /** Splits an offset into steps ahead and steps aside for someone facing `dir`. */
@@ -37,7 +48,7 @@ export function lineIsClear(from, to, isOpaque) {
     const y = from.y + (dy * i) / count;
     const xs = Math.abs(x % 1) === 0.5 ? [Math.floor(x), Math.ceil(x)] : [Math.round(x)];
     const ys = Math.abs(y % 1) === 0.5 ? [Math.floor(y), Math.ceil(y)] : [Math.round(y)];
-    if (xs.every((cx) => ys.every((cy) => isOpaque(cx, cy)))) return false;
+    if (xs.every(cx => ys.every(cy => isOpaque(cx, cy)))) return false;
   }
   return true;
 }

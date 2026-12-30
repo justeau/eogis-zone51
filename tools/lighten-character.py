@@ -1,5 +1,5 @@
 """Makes a light game character from a heavy model, with its colour only (the game computes the light itself).
-blender -b --factory-startup -P alleger-personnage.py -- heavy.glb light.glb <faces> <texture size>
+blender -b --factory-startup -P lighten-character.py -- heavy.glb light.glb <faces> <texture size>
 """
 import math
 import sys

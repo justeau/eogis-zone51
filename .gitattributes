@@ -1,0 +1,8 @@
+# Built or third-party files: left out of language statistics and diffs
+EoGIS-Zone51.html linguist-generated=true -diff
+src/vendor/** linguist-vendored=true
+*.webp binary
+*.glb binary
+*.mp3 binary
+*.jpg binary
+*.ttf binary

@@ -1,4 +1,4 @@
-Weapon and blow sounds, made by outils/preparer-sons.mjs from recordings in the public domain (CC0 1.0):
+Weapon and blow sounds, made by tools/prepare-sounds.mjs from recordings in the public domain (CC0 1.0):
 - The Free Firearm Sound Library, by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney
   https://opengameart.org/content/the-free-firearm-sound-library
 - 150 Combat Sound Effects, gathered by untamedpixels (sounds by Kenney, Cosmo Myzrail Gorynych, Kronbits, lentikula)

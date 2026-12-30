@@ -9,4 +9,4 @@ export const KINDS = {
   double: { points: 4, dice: 2, target: 6, hp: 1, gun: 7 },
   origin: { points: 0, dice: 3, target: 7, hp: 99 }, // nothing can hurt it
 };
-export const kindOf = (enemy) => KINDS[enemy?.kind ?? 'staff'];
+export const kindOf = enemy => KINDS[enemy?.kind ?? 'staff'];

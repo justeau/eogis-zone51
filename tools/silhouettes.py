@@ -1,6 +1,6 @@
 """Cuts the full figures out of their flat grey background, right to the edges of the body.
 The game projects these pictures on the front of the 3D characters. Run by Blender, whose Python has numpy:
-blender -b --factory-startup -P outils/silhouettes.py
+blender -b --factory-startup -P tools/silhouettes.py
 """
 import glob
 import os

@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Battle, chance } from '../src/battle.js';
 import { play } from './bot.mjs';
-import plan from '../plans/etage-01.mjs';
-import offices from '../plans/etage-02.mjs';
+import plan from '../plans/floor-01.mjs';
+import offices from '../plans/floor-02.mjs';
 
 /** A game with nobody around, to place people by hand. */
 function empty() {
@@ -11,9 +11,15 @@ function empty() {
   Object.assign(b, { echoes: [], enemies: [], orders: 0 });
   return b;
 }
-const unit = (b, id) => b.units.find((u) => u.id === id);
-const enemy = (b, x, y) => { const e = { id: b.nextId++, x, y, points: 0, face: 0 }; b.enemies.push(e); return e; };
-const rolls = (b, ...values) => { b.die = () => values.shift() ?? 1; };
+const unit = (b, id) => b.units.find(u => u.id === id);
+const enemy = (b, x, y) => {
+  const e = { id: b.nextId++, x, y, points: 0, face: 0 };
+  b.enemies.push(e);
+  return e;
+};
+const rolls = (b, ...values) => {
+  b.die = () => values.shift() ?? 1;
+};
 
 test('a soldier sees ahead only, and neither through doors nor through friends', () => {
   const b = empty();
@@ -102,7 +108,10 @@ test('fire fills one piece of the map and stops at a shut door', () => {
   rolls(b, 6, 6, 6);
   assert.equal(b.canFlame(u, 7, 14), true);
   b.flame(u, 7, 14);
-  assert.deepEqual(b.enemies.map((e) => e.y), [8]);
+  assert.deepEqual(
+    b.enemies.map(e => e.y),
+    [8],
+  );
   assert.equal(b.isBlocked(7, 12), true);
   assert.equal(u.charges, 5);
 });
@@ -146,13 +155,17 @@ test('a saved game goes on with the same luck', () => {
 });
 
 test('whole games always end, echoes never stand in view, nobody shares a square', () => {
-  for (const level of ['easy', 'normal']) for (let seed = 1; seed <= 12; seed++) {
-    const b = play({ level, seed, style: seed % 2 ? 'rush' : 'careful', onEvent() {} });
-    assert.ok(b.over, `${level} ${seed} never ends`);
-    const all = [...b.units, ...b.enemies, ...b.echoes.filter((e) => e.x !== undefined)].map((w) => `${w.x},${w.y}`);
-    assert.equal(new Set(all).size, all.length);
-    for (const e of b.echoes) if (e.x !== undefined && b.over === 'lost') assert.equal(b.isSeen(e.x, e.y), false);
-  }
+  for (const level of ['easy', 'normal'])
+    for (let seed = 1; seed <= 12; seed++) {
+      const b = play({ level, seed, style: seed % 2 ? 'rush' : 'careful', onEvent() {} });
+      assert.ok(b.over, `${level} ${seed} never ends`);
+      const all = [...b.units, ...b.enemies, ...b.echoes.filter(e => e.x !== undefined)].map(
+        w => `${w.x},${w.y}`,
+      );
+      assert.equal(new Set(all).size, all.length);
+      for (const e of b.echoes)
+        if (e.x !== undefined && b.over === 'lost') assert.equal(b.isSeen(e.x, e.y), false);
+    }
 });
 
 test('a door the squad shuts has to be forced, and then it no longer shuts', () => {
@@ -183,7 +196,10 @@ test('an echo stops at a locked door and opens a plain one', () => {
 test('floor 2: survivors only, the lie shows once seen, and leaving needs no badge', () => {
   const b = new Battle({ plan: offices, seed: 3, squad: ['fusilier1', 'bouclier'] });
   Object.assign(b, { echoes: [], enemies: [], orders: 6 });
-  assert.deepEqual(b.units.map((u) => u.name), ['Kerr', 'Moreno']);
+  assert.deepEqual(
+    b.units.map(u => u.name),
+    ['Kerr', 'Moreno'],
+  );
   assert.deepEqual(b.came, ['fusilier1', 'bouclier']);
   assert.equal(b.seated, null);
   const u = unit(b, 'fusilier1');
@@ -199,8 +215,9 @@ test('floor 2: survivors only, the lie shows once seen, and leaving needs no bad
 });
 
 test('whole games always end on floor 2, whatever is left of the squad', () => {
-  for (const squad of [null, ['chef', 'flammes', 'bouclier'], ['fusilier2']]) for (let seed = 1; seed <= 6; seed++) {
-    const b = play({ plan: offices, level: 'normal', seed, squad, style: seed % 2 ? 'rush' : 'careful' });
-    assert.ok(b.over, `${squad} ${seed} never ends`);
-  }
+  for (const squad of [null, ['chef', 'flammes', 'bouclier'], ['fusilier2']])
+    for (let seed = 1; seed <= 6; seed++) {
+      const b = play({ plan: offices, level: 'normal', seed, squad, style: seed % 2 ? 'rush' : 'careful' });
+      assert.ok(b.over, `${squad} ${seed} never ends`);
+    }
 });

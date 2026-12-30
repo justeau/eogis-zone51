@@ -1,7 +1,12 @@
+.DS_Store
 node_modules/
-# Trials of the painter and heavy 3D models (800 MB), kept on the desktop computer only
+.claude/
+__pycache__/
+# Trial paintings and heavy 3D models, about 800 MB: the prepared ones are in art/
 dessins/
-# Working notes and pages for one person
-1-la-boite.md
+# Working notes and test pages
+[0-9]-*.md
+JOUER.md
 ecoute-sons.html
-outils/badge-essai.html
+zone51.html
+tools/badge-essai.html
