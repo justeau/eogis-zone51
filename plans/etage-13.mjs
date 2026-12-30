@@ -1,0 +1,56 @@
+// Floor 13, the dark: nobody sees further than three squares until the relays are lit. The mutes make no echo, except in water.
+import { drawFloor } from '../src/drawing.js';
+export default drawFloor({
+  number: 13, wall: 'mur3', ground: 'sol3', lamp: 'off', dark: true,
+  map: `
+    AAA...BBBBB....
+    AAAaaaBBBBBbbb.
+    AAA...BBBBB..b.
+    .c......d....b.
+    .c......d....b.
+    .c...WWWWWW.CCC
+    .ceeeWWWWWWfCCC
+    .g...WWWWWW.CCC
+    .g...WWWWWW..h.
+    .g.....i.....h.
+    DDDD...i.....h.
+    DDDDjjjikkkkkh.
+    DDDD...l.....m.
+    .n.....l.....m.
+    .n...EEEE...FFF
+    .noooEEEEpppFFF
+    .....EEEE...FFF
+    ......q........
+    .....XXX.......
+    .....XXX.......
+    .....XXX.......`,
+  marks: `
+    1.........P....
+    SSS+.........E.
+    SSS............
+    ...............
+    .+......+....+.
+    ...............
+    ....+......+..2
+    ...............
+    ...............
+    .......+.....+.
+    ...............
+    3...+..........
+    E..............
+    .+.....+.....+.
+    ...............
+    ....+......+..4
+    ............E..
+    ......+........
+    ...............
+    ......X........
+    ...............`,
+  rooms: { A: { name: 'Monte-charge' }, B: { name: 'Lampisterie' }, W: { name: 'Citerne' }, C: { name: 'Relais est' }, D: { name: 'Relais ouest' }, E: { name: 'Carrefour' }, F: { name: 'Relais sud' }, X: { name: 'Escalier' } },
+  startDir: 1, pile: [7, 3, 0], bestiary: { staff: 1 }, pace: { start: 1, quiet: 2 }, mutes: 5,
+  tasks: {
+    1: { kind: 'generator', lights: 'Aac' }, 2: { kind: 'relay', after: ['1'], lights: 'CbfhBd' },
+    3: { kind: 'relay', after: ['1'], lights: 'Dgejn' }, 4: { kind: 'relay', after: ['1'], lights: 'FmpEqXkoil' },
+  },
+  person: { person: 'aronsen' }, water: 'W', twist: { on: 'task:P' },
+});
